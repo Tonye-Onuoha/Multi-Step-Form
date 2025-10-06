@@ -14,6 +14,40 @@ body {
   width: 100%;
 }
 
+h1,
+h4,
+p {
+  margin: 0;
+}
+
+p {
+  color: hsl(231, 11%, 63%);
+}
+
+.step-form {
+  position: relative;
+}
+
+.step-content {
+  width: 100%;
+  max-width: 90%;
+  padding: 35px 25px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  position: absolute;
+  top: 110px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  box-shadow: 2.5px 10px 30px hsl(229, 24%, 87%);
+  background-color: hsl(0, 100%, 100%);
+}
+
+.background {
+  min-height: 600px;
+  background-color: hsl(218, 100%, 97%);
+}
+
 /* MobileStepHighlighter Component -- start */
 
 .stephighlighter-mobile {
@@ -76,3 +110,72 @@ button {
 }
 
 /* MobileFormFooter Component -- end */
+
+/* PersonalInfo Component -- start */
+
+.form__title,
+.form__text {
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 15px 0;
+  padding-left: 15px;
+  border: 1px solid hsl(231, 11%, 63%);
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-weight: 700;
+  color: hsl(213, 96%, 18%);
+}
+
+/* PersonalInfo Component -- end */
+
+/* PlanSelector Component -- start */
+
+.plan-selector__plan {
+  outline: 1px solid hsl(231, 11%, 63%);
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+}
+
+.plan-selector__plan:nth-of-type(3) {
+  margin-bottom: 30px;
+}
+
+.plan__details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.plan-selector__title,
+.plan-selector__text {
+  margin-bottom: 20px;
+}
+
+.plan-selector__billing-period {
+  padding: 15px 0;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background-color: hsl(231, 100%, 99%);
+}
+
+/* PlanSelector Component -- end */
+
+/* Shared Styles -- start */
+
+.form__title,
+.plan-selector__title,
+label {
+  color: hsl(213, 96%, 18%);
+}
+
+/* Shared Styles -- end */
