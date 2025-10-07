@@ -16,6 +16,7 @@ body {
 
 h1,
 h4,
+h5,
 p {
   margin: 0;
 }
@@ -93,6 +94,9 @@ button {
   border: none;
   border-radius: 5px;
   background-color: transparent;
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .hidden-button {
@@ -135,12 +139,12 @@ input {
 /* PlanSelector Component -- start */
 
 .plan-selector__plan {
-  outline: 1px solid hsl(231, 11%, 63%);
+  padding: 15px;
+  border: 1px solid hsl(231, 11%, 63%);
+  border-radius: 7.5px;
+  margin-bottom: 15px;
   display: flex;
   gap: 15px;
-  padding: 15px;
-  margin-bottom: 15px;
-  border-radius: 5px;
 }
 
 .plan-selector__plan:nth-of-type(3) {
@@ -151,11 +155,6 @@ input {
   display: flex;
   flex-direction: column;
   gap: 5px;
-}
-
-.plan-selector__title,
-.plan-selector__text {
-  margin-bottom: 20px;
 }
 
 .plan-selector__billing-period {
@@ -170,12 +169,131 @@ input {
 
 /* PlanSelector Component -- end */
 
+/* AddOns Component -- start */
+
+.add-ons__option-1,
+.add-ons__option-2,
+.add-ons__option-3 {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid hsl(231, 11%, 63%);
+  border-radius: 7.5px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.add-ons__option-3 {
+  margin-bottom: 0;
+}
+
+input[type="checkbox"] {
+  flex: 1;
+  accent-color: hsl(243, 100%, 62%);
+}
+
+.option-1__details,
+.option-2__details,
+.option-3__details {
+  flex: 9;
+}
+
+.option-1__details h4,
+.option-2__details h4,
+.option-3__details h4 {
+  color: hsl(213, 96%, 18%);
+}
+
+.option-1__details p,
+.option-2__details p,
+.option-3__details p {
+  font-size: 12px;
+}
+
+.option-1__cost,
+.option-2__cost,
+.option-3__cost {
+  flex: 2;
+  font-size: 12px;
+  color: hsl(243, 100%, 62%);
+}
+
+/* AddOns Component -- end */
+
+/* Confirmation Component -- start */
+
+.confirmation__details {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  background-color: hsl(231, 100%, 99%);
+}
+
+.confirmation__selected-plan {
+  padding-bottom: 15px;
+  border-bottom: 1px solid hsl(231, 11%, 63%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selected-plan__type {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.confirmation__selected-plan h4,
+.confirmation__selected-plan > p,
+.confirmation__add-ons p:nth-of-type(2) {
+  color: hsl(213, 96%, 18%);
+}
+
+.confirmation__selected-plan > p {
+  font-weight: 700;
+}
+
+.confirmation__add-ons {
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.confirmation__total {
+  padding: 15px;
+  margin: 15px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.confirmation__total > p:nth-of-type(2) {
+  font-weight: 700;
+  color: hsl(243, 100%, 62%);
+}
+
+/* Confirmation Component -- end */
+
 /* Shared Styles -- start */
 
 .form__title,
 .plan-selector__title,
+.add-ons__title,
+.confirmation__title,
 label {
   color: hsl(213, 96%, 18%);
+}
+
+.plan-selector__title,
+.plan-selector__text,
+.add-ons__title,
+.add-ons__text,
+.confirmation__title,
+.confirmation__text {
+  margin-bottom: 20px;
 }
 
 /* Shared Styles -- end */

@@ -1,7 +1,9 @@
 import MobileStepHighlighter from "./MobileStepHighlighter";
 import MobileFormFooter from "./MobileFormFooter";
 // import PersonalInfo from "./PersonalInfo";
-import PlanSelector from "./PlanSelector";
+// import PlanSelector from "./PlanSelector";
+// import AddOns from "./AddOns";
+import Confirmation from "./Confirmation";
 
 function MultiStepForm() {
     return (
@@ -9,9 +11,9 @@ function MultiStepForm() {
             <MobileStepHighlighter />
             <div className="background-container">
                 <div className="background"></div>
-                <PlanSelector />
+                <Confirmation />
             </div>
-            <MobileFormFooter stepNumber={1} />
+            <MobileFormFooter stepNumber={2} />
         </div>
     );
 }
