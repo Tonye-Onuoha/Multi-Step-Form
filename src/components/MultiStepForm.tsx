@@ -10,14 +10,13 @@ import validateData from "../helpers";
 
 function MultiStepForm() {
     const [step, setStep] = useState(1);
-
+    const [selectedPlan, setSelectedPlan] = useState<string>("Arcade");
+    const [period, setPeriod] = useState<string>("Monthly");
     const [form, setForm] = useState({
         name: { value: "", errorMessage: "" },
         email: { value: "", errorMessage: "" },
         phoneNumber: { value: "", errorMessage: "" },
     });
-
-    console.log(form);
 
     const handleFormUpdate = (key: string, inputValue: string) => {
         const updatedForm = {
@@ -26,6 +25,10 @@ function MultiStepForm() {
         };
         setForm(updatedForm);
     };
+
+    const handleChangePlan = (plan: string) => setSelectedPlan(plan);
+
+    const handleChangePeriod = (period: string) => setPeriod(period);
 
     const handleIncreaseStep = () => {
         if (step === 1) {
@@ -63,11 +66,11 @@ function MultiStepForm() {
             case 1:
                 return <PersonalInfo form={form} onUpdate={handleFormUpdate} />;
             case 2:
-                return <PlanSelector />;
+                return <PlanSelector onChangePlan={handleChangePlan} onChangePeriod={handleChangePeriod} />;
             case 3:
-                return <AddOns />;
+                return <AddOns selectedPlan={selectedPlan} period={period} />;
             case 4:
-                return <Confirmation />;
+                return <Confirmation selectedPlan={selectedPlan} period={period} />;
             case 5:
                 return <Success />;
             default:
