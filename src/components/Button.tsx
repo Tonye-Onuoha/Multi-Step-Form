@@ -1,12 +1,29 @@
 type ButtonProps = {
     children: string;
+    backButton?: boolean;
     nextButton?: boolean;
-    hidden?: boolean;
+    onPress: () => void;
 }
 
 function Button(props: ButtonProps) {
-    const buttonClass = props.nextButton ? "steps-button next-button" : props.hidden ? "steps-button hidden-button" : "steps-button back-button";
-    return <button className={buttonClass}>{props.children}</button>;
+    const buttonClass = props.backButton
+        ? "steps-button back-button"
+        : props.nextButton
+          ? "steps-button next-button"
+          : "steps-button confirm-button";
+    return (
+        <button
+            className={buttonClass}
+            onClick={props.onPress}
+            onMouseEnter={(e) => {
+                e.currentTarget.style.cursor = "pointer";
+            }}
+            onMouseLeave={(e) => {
+                e.currentTarget.style.cursor = "default";
+            }}>
+            {props.children}
+        </button>
+    );
 }
 
 export default Button;

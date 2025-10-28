@@ -15,7 +15,7 @@ function PlanSelector() {
                 You have the option of monthly or yearly billing.
             </p>
             <div className="plan-selector__plan">
-                <img src={arcadeIcon} />
+                <img src={arcadeIcon} alt="arcade icon"/>
                 <div className="plan__details">
                     <h4>Arcade</h4>
                     <p>$90/year</p>
@@ -23,7 +23,7 @@ function PlanSelector() {
                 </div>
             </div>
             <div className="plan-selector__plan">
-                <img src={advancedIcon} />
+                <img src={advancedIcon} alt="advanced icon"/>
                 <div className="plan__details">
                     <h4>Advanced</h4>
                     <p>$120/year</p>
@@ -31,7 +31,7 @@ function PlanSelector() {
                 </div>
             </div>
             <div className="plan-selector__plan">
-                <img src={proIcon} />
+                <img src={proIcon} alt="pro icon"/>
                 <div className="plan__details">
                     <h4>Pro</h4>
                     <p>$150/year</p>

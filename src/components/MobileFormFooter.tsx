@@ -1,10 +1,27 @@
 import Button from "./Button";
 
-function MobileFormFooter(props: { stepNumber: number }) {
+type FormFooterProps = {
+    stepNumber: number;
+    onIncreaseStep: () => void;
+    onDecreaseStep: () => void;
+};
+
+function MobileFormFooter(props: FormFooterProps) {
     return (
         <div className="form-footer__mobile">
-            {props.stepNumber > 1 ? <Button>Go Back</Button> : <Button hidden>Go Back</Button>}
-            <Button nextButton>Next Step</Button>
+            {props.stepNumber > 1 ? (
+                <Button onPress={props.onDecreaseStep} backButton>
+                    Go Back
+                </Button>
+            ) : (
+                <p>Go Back</p>
+            )}
+            <Button
+                onPress={props.onIncreaseStep}
+                nextButton={props.stepNumber !== 4}
+            >
+                {props.stepNumber === 4 ? "Confirm" : "Next Step"}
+            </Button>
         </div>
     );
 }
