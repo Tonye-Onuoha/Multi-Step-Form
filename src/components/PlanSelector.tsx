@@ -1,29 +1,17 @@
-import { useState } from "react";
 import arcadeIcon from "../assets/images/icon-arcade.svg";
 import advancedIcon from "../assets/images/icon-advanced.svg";
 import proIcon from "../assets/images/icon-pro.svg";
 import Switch from "react-switch";
 
 type PlanSelectorProps = {
-    onChangePlan: (plan: string) => void;
-    onChangePeriod: (period: string) => void;
-}
+    selectedPlan: string;
+    isChecked: boolean;
+    onSelectPlan: (plan: string) => void;
+    onHandleSwitch: () => void;
+};
 
 function PlanSelector(props: PlanSelectorProps) {
-    const [selectedPlan, setSelectedPlan] = useState<string>("Arcade");
-    const [isChecked, setIsChecked] = useState<boolean>(false);
-    const isMonthly = isChecked ? false : true;
-
-    const handleSwitch = () => {
-        const period = isChecked ? "Monthly" : "Yearly";
-        props.onChangePeriod(period);
-        setIsChecked(!isChecked);
-    }
-
-    const handlePlan = (plan: string) => {
-        props.onChangePlan(plan);
-        setSelectedPlan(plan);
-    }
+    const isMonthly = props.isChecked ? false : true;
 
     return (
         <div className="plan-selector step-content">
@@ -33,11 +21,11 @@ function PlanSelector(props: PlanSelectorProps) {
             </p>
             <div
                 className={
-                    selectedPlan === "Arcade"
+                    props.selectedPlan === "Arcade"
                         ? "plan-selector__plan selected-plan"
                         : "plan-selector__plan"
                 }
-                onClick={handlePlan.bind(null, "Arcade")}
+                onClick={props.onSelectPlan.bind(null, "Arcade")}
             >
                 <img src={arcadeIcon} alt="arcade icon" />
                 <div className="plan__details">
@@ -50,11 +38,11 @@ function PlanSelector(props: PlanSelectorProps) {
             </div>
             <div
                 className={
-                    selectedPlan === "Advanced"
+                    props.selectedPlan === "Advanced"
                         ? "plan-selector__plan selected-plan"
                         : "plan-selector__plan"
                 }
-                onClick={handlePlan.bind(null, "Advanced")}
+                onClick={props.onSelectPlan.bind(null, "Advanced")}
             >
                 <img src={advancedIcon} alt="advanced icon" />
                 <div className="plan__details">
@@ -67,11 +55,11 @@ function PlanSelector(props: PlanSelectorProps) {
             </div>
             <div
                 className={
-                    selectedPlan === "Pro"
+                    props.selectedPlan === "Pro"
                         ? "plan-selector__plan selected-plan"
                         : "plan-selector__plan"
                 }
-                onClick={handlePlan.bind(null, "Pro")}
+                onClick={props.onSelectPlan.bind(null, "Pro")}
             >
                 <img src={proIcon} alt="pro icon" />
                 <div className="plan__details">
@@ -85,8 +73,8 @@ function PlanSelector(props: PlanSelectorProps) {
             <div className="plan-selector__billing-period">
                 <p>Monthly</p>
                 <Switch
-                    onChange={handleSwitch}
-                    checked={isChecked}
+                    onChange={props.onHandleSwitch}
+                    checked={props.isChecked}
                     uncheckedIcon={false}
                     checkedIcon={false}
                     offColor="#02295a"

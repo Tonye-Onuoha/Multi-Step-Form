@@ -7,7 +7,7 @@ type FormProp = {
         email: { value: string; errorMessage:string };
         phoneNumber: { value: string; errorMessage:string };
     };
-    onUpdate: (key: string, value: string) => void;
+    onUpdateForm: (key: string, value: string) => void;
 };
 
 function PersonalInfo(props: FormProp) {
@@ -19,17 +19,17 @@ function PersonalInfo(props: FormProp) {
 
     const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
         setName(e.currentTarget.value);
-        props.onUpdate("name", e.currentTarget.value);
+        props.onUpdateForm("name", e.currentTarget.value);
     };
 
     const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) => {
         setEmail(e.currentTarget.value);
-        props.onUpdate("email", e.currentTarget.value);
+        props.onUpdateForm("email", e.currentTarget.value);
     };
 
     const handlePhoneNumberChange = (e: ChangeEvent<HTMLInputElement>) => {
         setPhoneNumber(e.currentTarget.value);
-        props.onUpdate("phoneNumber", e.currentTarget.value);
+        props.onUpdateForm("phoneNumber", e.currentTarget.value);
     };
 
     return (

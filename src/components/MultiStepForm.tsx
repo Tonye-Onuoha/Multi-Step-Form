@@ -11,7 +11,8 @@ import validateData from "../helpers";
 function MultiStepForm() {
     const [step, setStep] = useState(1);
     const [selectedPlan, setSelectedPlan] = useState<string>("Arcade");
-    const [period, setPeriod] = useState<string>("Monthly");
+    const [isChecked, setIsChecked] = useState<boolean>(false);
+    const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
     const [form, setForm] = useState({
         name: { value: "", errorMessage: "" },
         email: { value: "", errorMessage: "" },
@@ -26,9 +27,19 @@ function MultiStepForm() {
         setForm(updatedForm);
     };
 
-    const handleChangePlan = (plan: string) => setSelectedPlan(plan);
+    const handleSwitch = () => setIsChecked(!isChecked);
 
-    const handleChangePeriod = (period: string) => setPeriod(period);
+    const handleSelectPlan = (plan: string) => setSelectedPlan(plan);
+
+    const handleSelectAddOns = (addOn: string) =>
+        setSelectedAddOns([...selectedAddOns, addOn]);
+
+    const handleRemoveAddOns = (addOn: string) => {
+        const filteredAddOns = selectedAddOns.filter((item) => item !== addOn);
+        setSelectedAddOns(filteredAddOns);
+    };
+
+    const handleChangePlan = () => setStep(2);
 
     const handleIncreaseStep = () => {
         if (step === 1) {
@@ -38,17 +49,14 @@ function MultiStepForm() {
                 const updatedForm = {
                     name: {
                         value: form.name.value,
-                        isValid: !("name" in errorsObject),
                         errorMessage: errorsObject.name || "",
                     },
                     email: {
                         value: form.email.value,
-                        isValid: !("email" in errorsObject),
                         errorMessage: errorsObject.email || "",
                     },
                     phoneNumber: {
                         value: form.phoneNumber.value,
-                        isValid: !("phoneNumber" in errorsObject),
                         errorMessage: errorsObject.phoneNumber || "",
                     },
                 };
@@ -64,13 +72,37 @@ function MultiStepForm() {
     const handleStepContent = (stepNumber: number) => {
         switch (stepNumber) {
             case 1:
-                return <PersonalInfo form={form} onUpdate={handleFormUpdate} />;
+                return (
+                    <PersonalInfo form={form} onUpdateForm={handleFormUpdate} />
+                );
             case 2:
-                return <PlanSelector onChangePlan={handleChangePlan} onChangePeriod={handleChangePeriod} />;
+                return (
+                    <PlanSelector
+                        selectedPlan={selectedPlan}
+                        isChecked={isChecked}
+                        onSelectPlan={handleSelectPlan}
+                        onHandleSwitch={handleSwitch}
+                    />
+                );
             case 3:
-                return <AddOns selectedPlan={selectedPlan} period={period} />;
+                return (
+                    <AddOns
+                        selectedPlan={selectedPlan}
+                        selectedAddOns={selectedAddOns}
+                        isChecked={isChecked}
+                        onSelectAddOn={handleSelectAddOns}
+                        onRemoveAddOn={handleRemoveAddOns}
+                    />
+                );
             case 4:
-                return <Confirmation selectedPlan={selectedPlan} period={period} />;
+                return (
+                    <Confirmation
+                        selectedPlan={selectedPlan}
+                        selectedAddOns={selectedAddOns}
+                        isChecked={isChecked}
+                        onChangePlan={handleChangePlan}
+                    />
+                );
             case 5:
                 return <Success />;
             default:

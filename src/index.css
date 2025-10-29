@@ -60,7 +60,7 @@ p {
 
 .stephighlighter-mobile {
   width: 100%;
-  height: 172px;
+  min-height: 172px;
   background-image: url("assets/images/bg-sidebar-mobile.svg");
   background-repeat: no-repeat;
   background-size: cover;
@@ -164,6 +164,7 @@ input {
 }
 
 .error-text {
+  margin-top: 5px;
   color: hsl(354, 84%, 57%);
 }
 
@@ -182,6 +183,14 @@ input {
 
 .plan-selector__plan:nth-of-type(3) {
   margin-bottom: 30px;
+}
+
+.selected-plan {
+  border: 1px solid hsl(243, 100%, 62%);
+}
+
+.plan-selector__plan:hover {
+  cursor: pointer;
 }
 
 .plan__details {
@@ -221,6 +230,11 @@ input {
 
 .add-ons__option-3 {
   margin-bottom: 0;
+}
+
+.selected-addon {
+  border: 1px solid hsl(243, 100%, 62%);
+  background-color: hsl(218, 100%, 97%);
 }
 
 input[type="checkbox"] {
@@ -327,6 +341,7 @@ img[alt="checkmark icon"] {
 
 .success__text {
   text-align: center;
+  line-height: 1.5;
 }
 
 /* Success Component -- end */
@@ -335,6 +350,8 @@ img[alt="checkmark icon"] {
 
 .form__title,
 .plan-selector__title,
+.plan__details__title,
+.yearly-discount,
 .add-ons__title,
 .confirmation__title,
 .success__title,
