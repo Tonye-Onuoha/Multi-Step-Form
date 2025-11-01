@@ -1,3 +1,15 @@
+export const PLANS_COST = {
+    Arcade: { Monthly: 9, Yearly: 90 },
+    Advanced: { Monthly: 12, Yearly: 120 },
+    Pro: { Monthly: 15, Yearly: 150 }
+};
+
+export const ADDONS_COST = {
+    "Online service": { Monthly: 1, Yearly: 10 },
+    "Larger storage": { Monthly: 2, Yearly: 20 },
+    "Customizable profile": { Monthly: 2, Yearly: 20 }
+};
+
 type ErrorsObject = {
     name?: string;
     email?: string;
@@ -30,7 +42,7 @@ const handleInputData = (key: string, value: string, errorObject: ErrorsObject) 
         return;
     }
     if (key === "phoneNumber" && !valueIsPhoneNumber(value)) {
-        errorObject[key] = "Please enter a number";
+        errorObject[key] = "Please enter a valid phone number";
     }
     if (key === "email" && !isValidEmail(value)) {
         errorObject[key] = "Email address format is not valid";
