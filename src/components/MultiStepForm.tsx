@@ -1,6 +1,6 @@
 import { useState } from "react";
-import MobileStepHighlighter from "./MobileStepHighlighter";
-import MobileFormFooter from "./MobileFormFooter";
+import StepHighlighter from "./StepHighlighter";
+import FormFooter from "./FormFooter";
 import PersonalInfo from "./PersonalInfo";
 import PlanSelector from "./PlanSelector";
 import AddOns from "./AddOns";
@@ -112,7 +112,7 @@ function MultiStepForm() {
 
     return (
         <div className="multi-step-form">
-            <MobileStepHighlighter currentStep={step} />
+            <StepHighlighter currentStep={step} />
             <div
                 className={
                     step !== 5
@@ -123,7 +123,7 @@ function MultiStepForm() {
                 {handleStepContent(step)}
             </div>
             {step !== 5 && (
-                <MobileFormFooter
+                <FormFooter
                     stepNumber={step}
                     onIncreaseStep={handleIncreaseStep}
                     onDecreaseStep={handleDecreaseStep}

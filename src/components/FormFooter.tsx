@@ -6,7 +6,7 @@ type FormFooterProps = {
     onDecreaseStep: () => void;
 };
 
-function MobileFormFooter(props: FormFooterProps) {
+function FormFooter(props: FormFooterProps) {
     return (
         <div className="form-footer__mobile">
             {props.stepNumber > 1 ? (
@@ -26,4 +26,4 @@ function MobileFormFooter(props: FormFooterProps) {
     );
 }
 
-export default MobileFormFooter;
+export default FormFooter;

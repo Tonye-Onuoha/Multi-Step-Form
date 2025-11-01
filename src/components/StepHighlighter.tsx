@@ -2,7 +2,7 @@ type StepHighlighterProps = {
     currentStep: number
 }
 
-function MobileStepHighlighter(props: StepHighlighterProps) {
+function StepHighlighter(props: StepHighlighterProps) {
     return (
         <div className="stephighlighter-mobile">
             <div className="steps-container">
@@ -15,4 +15,4 @@ function MobileStepHighlighter(props: StepHighlighterProps) {
     );
 }
 
-export default MobileStepHighlighter;
+export default StepHighlighter;
