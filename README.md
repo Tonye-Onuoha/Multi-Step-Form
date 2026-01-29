@@ -3,6 +3,10 @@
 This is a solution to the **Multi-step Form** challenge on [Frontend Mentor](https://www.frontendmentor.io).
 Frontend Mentor challenges help developers improve their coding skills by building realistic, production-ready projects.
 
+![Screenshot](./screenshot.png)
+
+**Live Site:** [https://multi-step-form-nine-rouge.vercel.app](https://multi-step-form-nine-rouge.vercel.app)
+
 ---
 
 ## 📑 Table of Contents
