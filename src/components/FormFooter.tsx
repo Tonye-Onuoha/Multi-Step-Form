@@ -8,7 +8,7 @@ type FormFooterProps = {
 
 function FormFooter(props: FormFooterProps) {
     return (
-        <div className="form-footer__mobile">
+        <div className="form-footer">
             {props.stepNumber > 1 ? (
                 <Button onPress={props.onDecreaseStep} backButton>
                     Go Back

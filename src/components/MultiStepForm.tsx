@@ -111,25 +111,40 @@ function MultiStepForm() {
     };
 
     return (
-        <div className="multi-step-form">
-            <StepHighlighter currentStep={step} />
-            <div
-                className={
-                    step !== 5
-                        ? "background-container"
-                        : "background-container stretched"
-                }
-            >
-                {handleStepContent(step)}
+        <>
+            <div className="multi-step-form__mobile">
+                <StepHighlighter currentStep={step} />
+                <div
+                    className={
+                        step !== 5
+                            ? "background-container"
+                            : "background-container stretched"
+                    }
+                >
+                    {handleStepContent(step)}
+                </div>
+                {step !== 5 && (
+                    <FormFooter
+                        stepNumber={step}
+                        onIncreaseStep={handleIncreaseStep}
+                        onDecreaseStep={handleDecreaseStep}
+                    />
+                )}
             </div>
-            {step !== 5 && (
-                <FormFooter
-                    stepNumber={step}
-                    onIncreaseStep={handleIncreaseStep}
-                    onDecreaseStep={handleDecreaseStep}
-                />
-            )}
-        </div>
+            <div className="multi-step-form__desktop">
+                <StepHighlighter currentStep={step} />
+                <div className="container">
+                    {handleStepContent(step)}
+                    {step !== 5 && (
+                    <FormFooter
+                        stepNumber={step}
+                        onIncreaseStep={handleIncreaseStep}
+                        onDecreaseStep={handleDecreaseStep}
+                    />
+                )}
+                </div>
+            </div>
+        </>
     );
 }
 

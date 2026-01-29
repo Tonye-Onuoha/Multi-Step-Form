@@ -25,22 +25,6 @@ p {
   color: hsl(231, 11%, 63%);
 }
 
-.multi-step-form {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.background-container {
-  min-height: 600px;
-  position: relative;
-  background-color: hsl(218, 100%, 97%);
-}
-
-.stretched {
-  flex: 1;
-}
-
 .step-content {
   width: 100%;
   max-width: 90%;
@@ -56,7 +40,31 @@ p {
   background-color: hsl(0, 100%, 100%);
 }
 
-/* MobileStepHighlighter Component -- start */
+/* MultiStepForm Component -- start */
+
+.multi-step-form__mobile {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.multi-step-form__desktop {
+  display: none;
+}
+
+.background-container {
+  min-height: 600px;
+  position: relative;
+  background-color: hsl(218, 100%, 97%);
+}
+
+.stretched {
+  flex: 1;
+}
+
+/* MultiStepForm Component -- end */
+
+/* StepHighlighter Component -- start */
 
 .stephighlighter-mobile {
   width: 100%;
@@ -64,6 +72,10 @@ p {
   background-image: url("assets/images/bg-sidebar-mobile.svg");
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+.stephighlighter-desktop {
+  display: none;
 }
 
 .steps-container {
@@ -84,6 +96,9 @@ p {
   align-items: center;
   font-weight: 700;
   color: hsl(0, 100%, 100%);
+  transition:
+    color 0.75s ease-out,
+    background-color 0.75s ease-out;
 }
 
 .highlighted-step {
@@ -92,18 +107,18 @@ p {
   background-color: hsl(206, 94%, 87%);
 }
 
-/* MobileStepHighlighter Component -- end */
+/* StepHighlighter Component -- end */
 
-/* MobileFormFooter Component -- start */
+/* FormFooter Component -- start */
 
-.form-footer__mobile {
+.form-footer {
   padding: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.form-footer__mobile p {
+.form-footer p {
   color: transparent;
   font-size: 14px;
 }
@@ -111,7 +126,7 @@ p {
 button {
   padding: 15px 30px;
   border: none;
-  border-radius: 5px;
+  border-radius: 7.5px;
   background-color: transparent;
   font-family: "Ubuntu", sans-serif;
   font-size: 14px;
@@ -138,9 +153,13 @@ button {
   background-color: hsl(243, 100%, 62%);
 }
 
-/* MobileFormFooter Component -- end */
+/* FormFooter Component -- end */
 
 /* PersonalInfo Component -- start */
+
+.personal-info__desktop {
+  display: none;
+}
 
 .form__title,
 .form__text {
@@ -166,11 +185,16 @@ input {
 .error-text {
   margin-top: 5px;
   color: hsl(354, 84%, 57%);
+  font-weight: 700;
 }
 
 /* PersonalInfo Component -- end */
 
 /* PlanSelector Component -- start */
+
+.plan-selector__desktop {
+  display: none;
+}
 
 .plan-selector__plan {
   padding: 15px;
@@ -179,6 +203,7 @@ input {
   margin-bottom: 15px;
   display: flex;
   gap: 15px;
+  transition: border-color 0.25s ease-in;
 }
 
 .plan-selector__plan:nth-of-type(3) {
@@ -186,7 +211,7 @@ input {
 }
 
 .selected-plan {
-  border: 1px solid hsl(243, 100%, 62%);
+  border-color: hsl(243, 100%, 62%);
 }
 
 .plan-selector__plan:hover {
@@ -217,7 +242,7 @@ input {
 .add-ons__option-2,
 .add-ons__option-3 {
   width: 100%;
-  padding: 15px;
+  padding: 20px;
   border: 1px solid hsl(231, 11%, 63%);
   border-radius: 7.5px;
   box-sizing: border-box;
@@ -305,7 +330,7 @@ input[type="checkbox"] {
 }
 
 .confirmation__add-ons {
-  padding: 10px 0;
+  padding: 15px 0;
   display: flex;
   justify-content: space-between;
 }
@@ -325,6 +350,7 @@ input[type="checkbox"] {
 /* Confirmation Component -- end */
 
 /* Success Component -- start */
+
 .success {
   display: flex;
   flex-direction: column;
@@ -369,3 +395,162 @@ label {
 }
 
 /* Shared Styles -- end */
+
+/* MEDIA QUERIES */
+
+@media screen and (min-width: 820px) {
+  #root {
+    position: relative;
+    min-height: 100vh;
+    background-color: hsl(218, 100%, 97%);
+  }
+
+  .step-content {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    position: static;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .multi-step-form__mobile,
+  .stephighlighter-mobile,
+  .personal-info__mobile {
+    display: none;
+  }
+
+  /* MultiStepForm Component -- start */
+
+  .multi-step-form__desktop {
+    min-width: 800px;
+    max-width: 60%;
+    height: fit-content;
+    padding: 20px;
+    margin: auto auto;
+    box-sizing: border-box;
+    border-radius: 10px;
+    display: flex;
+    gap: 30px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: hsl(0, 100%, 100%);
+  }
+
+  .container {
+    margin: 0 auto;
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* MultiStepForm Component -- end */
+
+  /* StepHighlighter Component -- start */
+
+  .stephighlighter-desktop {
+    width: 274px;
+    min-height: 568px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    background-image: url("assets/images/bg-sidebar-desktop.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  .step-container {
+    width: 80%;
+    max-width: 80%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .step-container:first-child {
+    margin-top: 35px;
+  }
+
+  .step-details p:nth-child(2) {
+    font-weight: 700;
+    color: hsl(0, 100%, 100%);
+  }
+
+  /* StepHighlighter Component -- end */
+
+  /* PersonalInfo Component -- start */
+
+  .personal-info__desktop {
+    display: block;
+  }
+
+  .label-wrapper {
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .error-text {
+    margin-top: 0;
+  }
+
+  /* PersonalInfo Component -- end */
+
+  /* PlanSelector Component -- start */
+
+  .plan-selector__mobile {
+    display: none;
+  }
+
+  .plan-selector__desktop {
+    display: block;
+  }
+
+  .plans-container {
+    display: flex;
+    gap: 30px;
+  }
+
+  .plan-selector__plan {
+    height: 100%;
+    margin-bottom: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .plan-selector__plan:nth-of-type(3) {
+    margin-bottom: 0;
+  }
+
+  .plan-selector__billing-period {
+    margin: 50px 0;
+  }
+
+  /* PlanSelector Component -- end */
+
+  /* Success Component -- start */
+
+  .success {
+    margin: auto 0;
+  }
+
+  img[alt="checkmark icon"] {
+    width: 80px;
+  }
+
+  /* Success Component -- end */
+
+  /* FormFooter Component -- start */
+
+  .form-footer {
+    margin-top: auto;
+  }
+
+  /* FormFooter Component -- end */
+}
